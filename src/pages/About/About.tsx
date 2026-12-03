@@ -55,9 +55,6 @@ const About: React.FC = () => {
                   <div className='exec-image-polaroid'>
                     <img src = {i18n.language === 'en' ? "/images/AboutPage/officeHoursEN.webp" : "/images/AboutPage/officeHoursFR.webp"} alt="exec-office-hours"/>
                   </div>
-                  <a className='exec-office-hours'>
-                    {t('Here are the Exec office hours!')}
-                  </a>
                 </div>
               </div>
             </div>
