@@ -23,7 +23,7 @@ const Navbar: React.FC<NavbarProps> = ({ title, links }) => {
         setShowDropdown(!showDropdown);
     };
 
-    const handleBlur = (event: React.FocusEvent<HTMLDivElement>) => {
+    const handleFocus = (event: React.FocusEvent<HTMLDivElement>) => {
         const nextTarget = event.relatedTarget;
         if (!(nextTarget instanceof Node) || !event.currentTarget.contains(nextTarget)) {
             setShowDropdown(false);
@@ -31,7 +31,7 @@ const Navbar: React.FC<NavbarProps> = ({ title, links }) => {
     };
     
     return (
-        <div className='navbar' onBlur={handleBlur}>
+        <div className='navbar' onBlur={handleFocus}>
             <div className='navbar-logo'>
                 <Link to='/'><img src={NavLogo} alt={"CSSA Logo"} /></Link>
             </div>
