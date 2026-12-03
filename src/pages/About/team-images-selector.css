@@ -1,75 +1,67 @@
-.team-container{
-    height: 100%;
-    width: 100%;
+.team-container {
     box-sizing: border-box;
-    padding: 1em;
     display: flex;
-    justify-content: center;
-    align-items: center;
     flex: 1;
-}
-.team-body{
+    align-items: center;
+    justify-content: center;
     width: 100%;
     height: 100%;
+    padding: 1em;
+}
+
+.team-body {
+    box-sizing: border-box;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: 1fr;
-    box-sizing: border-box;
+    align-content: space-evenly;
+    width: 100%;
+    height: 100%;
 }
-.member-spot{
+
+.member-spot {
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
 }
+
 .member-spot.whole-row {
-    grid-column: span 3; 
-  }
-.member-image-container{
-    height: 7vw;
+    grid-column: span 3;
+}
+
+.member-image-container {
     width: 7vw;
+    height: 7vw;
+    overflow: hidden;
     border-radius: 50%;
     cursor: pointer;
-    overflow: hidden;
 }
+
 .member-image-container > img {
-    object-fit: cover;
-    height: 100%;
     width: 100%;
-    filter: brightness(0.96) contrast(1.02);
-    -webkit-filter: brightness(0.96) contrast(1.02);
+    height: 100%;
+    object-fit: cover;
 }
-@media only screen and (orientation:portrait) {
-    .team-container{
+
+@media only screen and (orientation: portrait) {
+    .team-container {
         min-height: 30vh;
         padding: 2em 1em;
     }
-    .team-body{
-        height: 100%;
+
+    .team-body {
         min-height: inherit;
         row-gap: 2em;
     }
-    .member-image-container{
-        height: 12vw;
+
+    .member-image-container {
         width: 12vw;
+        height: 12vw;
     }
 }
-@media only screen and (orientation:portrait) and (max-width: 768px) {
-    .team-container{
-        min-height: 30vh;
-        padding: 2em 1em;
-    }
-    .team-body{
-        height: 100%;
-        min-height: inherit;
-        row-gap: 2em;
-    }
-    .member-image-container{
-        height: 17vw;
+
+@media only screen and (orientation: portrait) and (max-width: 768px) {
+    .member-image-container {
         width: 17vw;
-    }
-}
-@media only screen and (max-width: 1024px) and (orientation:landscape) {
-    .team-body{
-        grid-auto-rows: 1fr;
+        height: 17vw;
     }
 }
