@@ -46,9 +46,9 @@ const About: React.FC = () => {
                 <a className='constitution-link' href='/CSSAConstitution_March2026_en.pdf'>
                   {t('View our constitution in English here. We are working on the French translation for our constitution.')}
                 </a>
-                <div className='image-polaroid'>
+                {/* <div className='image-polaroid'>
                   <img src="/images/AboutPage/site.webp" alt="cssa-exec-team"/>
-                </div>
+                </div> */}
               </div>
               <div className='exec-main-image'>
                 <div className='exec-main-image-container'>
