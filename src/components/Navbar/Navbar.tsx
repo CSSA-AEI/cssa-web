@@ -22,9 +22,16 @@ const Navbar: React.FC<NavbarProps> = ({ title, links }) => {
     const toggleDropdown = () => {
         setShowDropdown(!showDropdown);
     };
+
+    const handleFocus = (event: React.FocusEvent<HTMLDivElement>) => {
+        const nextTarget = event.relatedTarget;
+        if (!(nextTarget instanceof Node) || !event.currentTarget.contains(nextTarget)) {
+            setShowDropdown(false);
+        }
+    };
     
     return (
-        <div className='navbar'>
+        <div className='navbar' onBlur={handleFocus}>
             <div className='navbar-logo'>
                 <Link to='/'><img src={NavLogo} alt={"CSSA Logo"} /></Link>
             </div>
@@ -34,7 +41,7 @@ const Navbar: React.FC<NavbarProps> = ({ title, links }) => {
             >
                 {links.map((link, index) => (
                 <li className='navbar-link' key={index}>
-                    <Link to={link.url}>{t(link.name)}</Link>
+                    <Link to={link.url} onClick={() => setShowDropdown(false)}>{t(link.name)}</Link>
                 </li>
                 ))}
                 <button onClick={toggleLanguage}>
