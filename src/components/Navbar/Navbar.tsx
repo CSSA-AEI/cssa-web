@@ -22,9 +22,16 @@ const Navbar: React.FC<NavbarProps> = ({ title, links }) => {
     const toggleDropdown = () => {
         setShowDropdown(!showDropdown);
     };
+
+    const handleBlur = (event: React.FocusEvent<HTMLDivElement>) => {
+        const nextTarget = event.relatedTarget;
+        if (!(nextTarget instanceof Node) || !event.currentTarget.contains(nextTarget)) {
+            setShowDropdown(false);
+        }
+    };
     
     return (
-        <div className='navbar'>
+        <div className='navbar' onBlur={handleBlur}>
             <div className='navbar-logo'>
                 <Link to='/'><img src={NavLogo} alt={"CSSA Logo"} /></Link>
             </div>
